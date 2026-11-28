@@ -6,10 +6,13 @@ https://espacodosanjoschildcare.com/* https://www.espacodosanjoschildcare.com/:s
 /es /es/ 301
 /es/index.html /es/ 301
 
-# Family Request now opens directly in SmartMate.
-/family-request/ https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care 302
-/pt/family-request/ https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care 302
-/es/family-request/ https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care 302
+# Family Request uses the localized HTML bridge and family-request-links.js.
+# Do not add a fixed external redirect here: it discards incoming campaign UTMs.
+
+# Consolidated local pages
+/multilingual-child-care-clinton-ma/ /family-child-care-clinton-ma/ 301
+/pt/creche-multilingue-clinton-ma/ /pt/creche-em-clinton-ma/ 301
+/es/guarderia-multilingue-clinton-ma/ /es/guarderia-en-clinton-ma/ 301
 
 # Legacy legal URLs
 /terms.html /terms-of-service 301

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse, unquote, urljoin
+from urllib.parse import urlparse, unquote, urljoin, parse_qs
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -75,10 +75,39 @@ def main():
         elif not target.exists() and not target.suffix and target.with_suffix('.html').exists(): target=target.with_suffix('.html')
         return target, parsed
     canonical_pages = {}
+    redirect_pages = 0
     for p,d in pages.items():
         for e in d.errors: issue(p,e)
         for tag in ['html','head','body','main','h1']:
             if len(d.tags(tag)) != 1: issue(p,f'Expected one {tag}, found {len(d.tags(tag))}')
+        is_request_bridge = any('data-family-request-redirect' in n.attrs for n in d.tags('body'))
+        refresh = [n for n in d.tags('meta') if n.attrs.get('http-equiv','').lower() == 'refresh']
+        if is_request_bridge or refresh:
+            redirect_pages += 1
+            if len(d.tags('title')) != 1 or not d.tags('title')[0].text.strip(): issue(p,'Redirect missing title')
+            robots = [n.attrs.get('content','') for n in d.tags('meta') if n.attrs.get('name') == 'robots']
+            if not any('noindex' in value for value in robots): issue(p,'Redirect must be noindex')
+            if is_request_bridge:
+                fallbacks = [n for n in d.tags('a') if 'data-family-request-fallback' in n.attrs]
+                if len(fallbacks) != 1: issue(p,'Request bridge must have one visible fallback')
+                else:
+                    dest = urlparse(fallbacks[0].attrs.get('href',''))
+                    if dest.scheme != 'https' or dest.netloc != 'www.smartimateapp.com' or dest.path != '/family-request/' or parse_qs(dest.query).get('company') != ['espaco-dos-anjos-child-care']:
+                        issue(p,'Request bridge points to the wrong company or form')
+                modules = [n for n in d.tags('script') if urlparse(n.attrs.get('src','')).path == '/assets/js/family-request-links.js']
+                if len(modules) != 1 or not (root/'assets/js/family-request-links.js').is_file(): issue(p,'Request bridge missing campaign-preserving module')
+                if refresh: issue(p,'Request bridge must not discard campaign with meta refresh')
+            else:
+                content = refresh[0].attrs.get('content','')
+                if 'url=' not in content.lower(): issue(p,'Redirect missing destination')
+                else:
+                    destination = content.split('=',1)[1].strip()
+                    target, _ = resolve(destination,p)
+                    if target is None or target == p or not target.is_file(): issue(p,'Invalid local redirect target')
+                    canonical = d.links('canonical')
+                    if len(canonical) != 1 or canonical[0].attrs.get('href') != urljoin(DOMAIN+'/',destination): issue(p,'Redirect canonical differs from destination')
+                    if not any(n.attrs.get('href') == destination and n.text.strip() for n in d.tags('a')): issue(p,'Redirect missing visible fallback')
+            continue
         is_request = p.parent.name == 'family-request'
         required_ids = ['site-header', 'mobile-menu-overlay', 'main-content']
         required_ids += ['family-request-form', 'request-help'] if is_request else ['tour']
@@ -143,7 +172,7 @@ def main():
         sitemap={n.text for n in xml.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
         if sitemap!=set(canonical_pages):issues.append('Sitemap does not match actual canonical pages')
     except Exception as exc:issues.append('Sitemap read failed: '+str(exc))
-    report={'html_pages':len(pages),'canonical_pages':len(canonical_pages),'home_sections_expected':len(HOME_SECTIONS),'issues':issues}
+    report={'html_pages':len(pages),'canonical_pages':len(canonical_pages),'redirect_pages':redirect_pages,'home_sections_expected':len(HOME_SECTIONS),'issues':issues}
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return 1 if issues else 0
 if __name__=='__main__':sys.exit(main())

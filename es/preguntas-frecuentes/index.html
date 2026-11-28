@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LD62J5RD1Z"></script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-LD62J5RD1Z"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ window.dataLayer.push(arguments); };
@@ -11,7 +11,6 @@
   window.gtag("js", new Date());
   window.gtag("config", "G-LD62J5RD1Z");
 </script>
-
 <script defer="" src="/assets/js/analytics-events.js?v=20260923-reset1"></script>
 <!-- =====================================================
          BASIC DOCUMENT SETTINGS
@@ -104,10 +103,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Qué días y a qué hora abren?",
+          "name": "¿Cuáles son los días y horarios de atención?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nuestro horario regular es de lunes a viernes, de 7:30 a. m. a 5:30 p. m. Este es el horario de cuidado de los niños, separado de los horarios de visita."
+            "text": "El horario regular de cuidado infantil es de lunes a viernes, de 7:30 a. m. a 5:30 p. m."
           }
         },
         {
@@ -115,7 +114,7 @@
           "name": "¿Ofrecen cuidado por la noche o los fines de semana?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El horario regular actual es de lunes a viernes, de 7:30 a. m. a 5:30 p. m. Los horarios nocturnos y de fin de semana mencionados para visitas no son horarios de cuidado infantil."
+            "text": "El horario regular es de lunes a viernes, de 7:30 a. m. a 5:30 p. m. Hable con Luciene sobre los días y horarios que necesita su familia."
           }
         },
         {
@@ -160,14 +159,6 @@
         },
         {
           "@type": "Question",
-          "name": "¿Qué idiomas están disponibles?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Inglés, portugués y español están disponibles para comunicarse con las familias. El ambiente cotidiano incluye experiencias con idiomas, pero no somos una escuela de lenguas ni un programa formal de inmersión. No prometemos que cada actividad se realice en los tres idiomas."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "¿Aceptan Massachusetts Child Care Vouchers?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -176,10 +167,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Cómo puedo confirmar un horario y las tarifas?",
+          "name": "¿Cómo puedo consultar la disponibilidad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Comparta los días y las horas que necesita mediante la solicitud familiar y consulte con Luciene las opciones disponibles y las tarifas actuales. El sitio no publica una tabla de precios ni garantiza una plaza de tiempo completo o parcial."
+            "text": "Comparta la edad de su hijo, la fecha de inicio y los días y horarios que necesita en la solicitud familiar. Luciene revisará la disponibilidad y se comunicará con usted para conversar sobre los próximos pasos."
           }
         },
         {
@@ -251,7 +242,7 @@
           "name": "¿Quién revisa mi solicitud y qué sucede después?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Luciene revisa las necesidades de su familia y la disponibilidad actual. Después, se pone en contacto para hablar de los próximos pasos. El sitio no garantiza un plazo de respuesta."
+            "text": "Luciene revisa las necesidades de su familia y la disponibilidad, y luego se comunica con usted para responder sus preguntas y conversar sobre los próximos pasos."
           }
         },
         {
@@ -267,15 +258,7 @@
           "name": "¿Puedo visitar antes de decidir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Se puede acordar una visita después de revisar la solicitud. El día y la hora deben confirmarse con Luciene; enviar el formulario no programa una visita automáticamente."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuáles son los horarios de visita?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Las visitas pueden acordarse de lunes a viernes entre 5:30 p. m. y 8:00 p. m. , o sábados y domingos entre 9:00 a. m. y 5:00 p. m. Son franjas para visitas, no horarios regulares de cuidado ni citas garantizadas. Confirme el día y la hora con Luciene después de la revisión de su solicitud."
+            "text": "Sí. Después de conversar sobre sus necesidades y la disponibilidad, podemos acordar una visita. Luciene confirmará los detalles directamente con usted."
           }
         },
         {
@@ -307,7 +290,7 @@
       ]
     }
   ]
-}</script><link href="/assets/css/refinements.css?v=20260923-refine1" rel="stylesheet"/></head>
+}</script><link href="/assets/css/refinements.css?v=20261128-1" rel="stylesheet"/><script defer="" src="/assets/js/family-request-links.js?v=20261128-1"></script></head>
 <body class="eda-inner eda-faq eda-site"><a class="skip-link" href="#main-content">Saltar al contenido</a><header class="site-header" id="site-header">
 <div class="container site-header__container">
 <!-- =============================================
@@ -355,7 +338,7 @@
 </div>
 </div>
 <!-- MAIN CTA -->
-<a class="button button--primary site-header__cta" data-i18n="visit.schedule" href="#tour">Comience Aquí</a>
+<a class="button button--primary site-header__cta" data-family-request-link="" data-i18n="visit.schedule" href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">Consultar Cuidado</a>
 <!-- MOBILE MENU BUTTON -->
 <button aria-controls="site-navigation" aria-expanded="false" aria-label="Abrir menú de navegación" class="mobile-menu-button" data-i18n-aria-label="header.openMenu" id="mobile-menu-button" type="button">
 <span class="mobile-menu-button__line"></span>
@@ -364,21 +347,21 @@
 </button>
 </div>
 </div>
-</header><div aria-hidden="true" class="mobile-menu-overlay" id="mobile-menu-overlay"></div><main id="main-content"><section class="eda-page-hero eda-faq-hero"><div class="container eda-hero-grid"><div class="eda-hero-heading"><span class="eda-kicker">Respuestas para su familia</span><h1>Preguntas frecuentes</h1></div><div class="eda-hero-media"><div class="eda-photo-stack eda-faq-snapshot"><div class="eda-photo-frame"><p class="eda-faq-snapshot__title">Lo esencial para empezar</p><ul><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#clock"></use></svg></span><div><small>Horario de cuidado infantil</small><strong>Lunes a viernes · 7:30 a. m.–5:30 p. m.</strong></div></li><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#heart"></use></svg></span><div><small>Edades que atendemos</small><strong>De 6 meses a 5 años</strong></div></li><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#location"></use></svg></span><div><small>Nuestra ubicación</small><strong>277 Greeley St · Clinton, MA</strong></div></li></ul></div></div></div><div class="eda-hero-intro"><p>Desde los horarios hasta la primera visita, encuentre la información práctica para conocer Espaço dos Anjos.</p><a class="eda-text-link" href="#hours-location">Ver las respuestas <span aria-hidden="true">→</span></a></div></div></section><nav aria-label="Elija un tema" class="eda-faq-topics"><div class="container"><a href="#hours-location">Horarios y ubicación</a><a href="#care-program">Cuidado e inscripción</a><a href="#daily-routine">El día de su niño</a><a href="#requests-visits">Solicitudes y visitas</a></div></nav><section aria-labelledby="hours-location-title" class="eda-faq-group" id="hours-location"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">01</span><h2 id="hours-location-title">Horarios y ubicación</h2><p>Organice su día y encuentre nuestra ubicación en Clinton.</p></div><div class="eda-faq-list"><details id="faq-hours" open=""><summary>¿Qué días y a qué hora abren?</summary><div class="eda-faq-answer"><p>Nuestro horario regular es de lunes a viernes, de <strong>7:30 a. m. a 5:30 p. m.</strong> Este es el horario de cuidado de los niños, separado de los horarios de visita.</p></div></details><details id="faq-evenings-weekends"><summary>¿Ofrecen cuidado por la noche o los fines de semana?</summary><div class="eda-faq-answer"><p>El horario regular actual es de lunes a viernes, de 7:30 a. m. a 5:30 p. m. Los horarios nocturnos y de fin de semana mencionados para visitas no son horarios de cuidado infantil.</p></div></details><details id="faq-address"><summary>¿Dónde están ubicados?</summary><div class="eda-faq-answer"><p>Estamos en <strong>277 Greeley St, Clinton, MA 01510</strong>. Todo el cuidado se realiza en esta ubicación de Clinton. <a href="/es/guarderia-en-clinton-ma/">Visite nuestra página de ubicación</a> para ver el mapa y los detalles locales.</p></div></details><details id="faq-nearby-towns"><summary>¿Pueden comunicarse familias de otras ciudades cercanas?</summary><div class="eda-faq-answer"><p>Sí. Las familias de Clinton y de comunidades cercanas pueden consultar sobre el cuidado. Estamos únicamente en Clinton, así que compruebe si el trayecto funciona para su familia. El <a href="/es/guarderia-en-clinton-ma/#location-map">mapa</a> y las páginas de <a href="/es/guarderia-cerca-de-lancaster-ma/">Lancaster</a>, <a href="/es/guarderia-cerca-de-hudson-ma/">Hudson</a> y <a href="/es/guarderia-cerca-de-marlborough-ma/">Marlborough</a> pueden ayudarle a conocer la ubicación.</p></div></details><details id="faq-closures"><summary>¿Dónde puedo confirmar los días festivos o cierres por el clima?</summary><div class="eda-faq-answer"><p>Consulte con Luciene el calendario de cierres y las indicaciones para días de mal tiempo antes de organizarse. Este sitio no publica un calendario detallado de días festivos o días de nieve.</p></div></details></div></div></section><section aria-labelledby="care-program-title" class="eda-faq-group" id="care-program"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">02</span><h2 id="care-program-title">Cuidado e inscripción</h2><p>Edades, idiomas, vouchers y qué consultar con nosotros.</p></div><div class="eda-faq-list"><details id="faq-ages"><summary>¿Qué edades atienden?</summary><div class="eda-faq-answer"><p>Recibimos niños de <strong>6 meses a 5 años</strong>. El cuidado y las actividades se adaptan a cada etapa; los grupos de edad no se presentan como aulas oficiales separadas. La disponibilidad debe confirmarse con Luciene.</p></div></details><details id="faq-license"><summary>¿Espaço dos Anjos tiene licencia?</summary><div class="eda-faq-answer"><p>Sí. Espaço dos Anjos es un Family Child Care con licencia en Massachusetts a través del Department of Early Education and Care (EEC). <a href="/es/nosotros/">Conozca a Luciene y nuestra propuesta</a>.</p></div></details><details id="faq-languages"><summary>¿Qué idiomas están disponibles?</summary><div class="eda-faq-answer"><p>Inglés, portugués y español están disponibles para comunicarse con las familias. El ambiente cotidiano incluye experiencias con idiomas, pero no somos una escuela de lenguas ni un programa formal de inmersión. No prometemos que cada actividad se realice en los tres idiomas.</p></div></details><details id="faq-vouchers"><summary>¿Aceptan Massachusetts Child Care Vouchers?</summary><div class="eda-faq-answer"><p>Sí. Mencione su voucher al compartir sus necesidades de cuidado. La aceptación no garantiza elegibilidad, aprobación, inscripción ni disponibilidad de una plaza.</p></div></details><details id="faq-schedule-tuition"><summary>¿Cómo puedo confirmar un horario y las tarifas?</summary><div class="eda-faq-answer"><p>Comparta los días y las horas que necesita mediante la <a href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">solicitud familiar</a> y consulte con Luciene las opciones disponibles y las tarifas actuales. El sitio no publica una tabla de precios ni garantiza una plaza de tiempo completo o parcial.</p></div></details></div></div></section><section aria-labelledby="daily-routine-title" class="eda-faq-group" id="daily-routine"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">03</span><h2 id="daily-routine-title">El día de su niño</h2><p>Aprendizaje, comidas, juegos y una rutina acogedora.</p></div><div class="eda-faq-list"><details id="faq-routine"><summary>¿Cómo es un día en el cuidado infantil?</summary><div class="eda-faq-answer"><p>La rutina incluye llegada, juegos, historias, actividades de aprendizaje, comidas y refrigerios, tiempo al aire libre, descanso o tiempo tranquilo y salida. <a href="/es/programa/#daily-routine">Conozca la rutina diaria</a> con más detalle.</p></div></details><details id="faq-play-based"><summary>¿El aprendizaje se basa en el juego?</summary><div class="eda-faq-answer"><p>Sí. Las historias, la música, el movimiento, el arte y las actividades prácticas apoyan el aprendizaje mediante el juego. Las experiencias se adaptan a la edad y los intereses de los niños. <a href="/es/programa/">Vea nuestro programa</a>.</p></div></details><details id="faq-outdoor"><summary>¿Hay juegos al aire libre?</summary><div class="eda-faq-answer"><p>El juego al aire libre y el movimiento forman parte del programa. Puede ver el área exterior y los demás espacios reales en la página <a href="/es/nuestro-espacio/">Nuestro Espacio</a>.</p></div></details><details id="faq-meals"><summary>¿Las comidas y los refrigerios están incluidos?</summary><div class="eda-faq-answer"><p>Sí. Las comidas caseras, las frutas y los refrigerios forman parte del cuidado diario. <a href="/es/comidas/">Conozca las comidas</a> y hable con Luciene sobre las necesidades individuales de alimentación de su niño.</p></div></details><details id="faq-food-needs"><summary>¿Qué debo hacer si mi niño tiene alergias o necesidades alimentarias específicas?</summary><div class="eda-faq-answer"><p>Hable con Luciene sobre alergias, restricciones o necesidades de alimentación antes de la inscripción para conocer los ajustes que podrían ser posibles. No dé por hecho que una adaptación está disponible sin confirmarla.</p></div></details><details id="faq-rest"><summary>¿Hay tiempo para siesta o descanso?</summary><div class="eda-faq-answer"><p>Sí. La siesta y los momentos tranquilos forman parte de la rutina. Hable con Luciene sobre los hábitos de sueño y las necesidades de su niño.</p></div></details><details id="faq-photos"><summary>¿Las fotos del sitio muestran su cuidado infantil real?</summary><div class="eda-faq-answer"><p>Sí. Las fotografías muestran Espaço dos Anjos. Las actividades y la organización de los espacios pueden cambiar con el tiempo. <a href="/es/nuestro-espacio/">Conozca nuestro espacio</a>.</p></div></details></div></div></section><section aria-labelledby="requests-visits-title" class="eda-faq-group" id="requests-visits"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">04</span><h2 id="requests-visits-title">Solicitudes y visitas</h2><p>Conozca el primer paso y lo que sucede después.</p></div><div class="eda-faq-list"><details id="faq-request"><summary>¿Qué es la solicitud familiar (Family Request)?</summary><div class="eda-faq-answer"><p>Es el primer paso en línea para compartir información sobre su niño, su horario y el cuidado que necesita. Inicia una conversación con Luciene; no es una reserva inmediata. <a href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">Comience su solicitud</a>.</p></div></details><details id="faq-review"><summary>¿Quién revisa mi solicitud y qué sucede después?</summary><div class="eda-faq-answer"><p>Luciene revisa las necesidades de su familia y la disponibilidad actual. Después, se pone en contacto para hablar de los próximos pasos. El sitio no garantiza un plazo de respuesta.</p></div></details><details id="faq-availability"><summary>¿Enviar la solicitud reserva una plaza?</summary><div class="eda-faq-answer"><p>No. La solicitud no garantiza disponibilidad, inscripción ni una visita confirmada. Luciene hablará con su familia sobre las opciones después de revisar la información.</p></div></details><details id="faq-visit"><summary>¿Puedo visitar antes de decidir?</summary><div class="eda-faq-answer"><p>Se puede acordar una visita después de revisar la solicitud. El día y la hora deben confirmarse con Luciene; enviar el formulario no programa una visita automáticamente.</p></div></details><details id="faq-visiting-hours"><summary>¿Cuáles son los horarios de visita?</summary><div class="eda-faq-answer"><p>Las visitas pueden acordarse de lunes a viernes entre <strong>5:30 p. m. y 8:00 p. m.</strong>, o sábados y domingos entre <strong>9:00 a. m. y 5:00 p. m.</strong> Son franjas para visitas, no horarios regulares de cuidado ni citas garantizadas. Confirme el día y la hora con Luciene después de la revisión de su solicitud.</p></div></details><details id="faq-help"><summary>¿Cómo puedo pedir ayuda o hablar con Luciene?</summary><div class="eda-faq-answer"><p>Llame o envíe un mensaje de texto al <a href="tel:+17742328156">(774) 232-8156</a>, o escriba a <a href="mailto:espacodosanjos.chilcare@gmail.com">espacodosanjos.chilcare@gmail.com</a>. Use la <a href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">solicitud familiar</a> para compartir las necesidades de cuidado de su niño.</p></div></details></div></div></section><section aria-labelledby="final-tour-title" class="final-tour" id="tour">
+</header><div aria-hidden="true" class="mobile-menu-overlay" id="mobile-menu-overlay"></div><main id="main-content"><section class="eda-page-hero eda-faq-hero"><div class="container eda-hero-grid"><div class="eda-hero-heading"><span class="eda-kicker">Respuestas para su familia</span><h1>Preguntas frecuentes</h1></div><div class="eda-hero-media"><div class="eda-photo-stack eda-faq-snapshot"><div class="eda-photo-frame"><p class="eda-faq-snapshot__title">Lo esencial para empezar</p><ul><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#clock"></use></svg></span><div><small>Horario de cuidado infantil</small><strong>Lunes a viernes · 7:30 a. m.–5:30 p. m.</strong></div></li><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#heart"></use></svg></span><div><small>Edades que atendemos</small><strong>De 6 meses a 5 años</strong></div></li><li><span class="eda-card-icon"><svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#location"></use></svg></span><div><small>Nuestra ubicación</small><strong>277 Greeley St · Clinton, MA</strong></div></li></ul></div></div></div><div class="eda-hero-intro"><p>Desde los horarios hasta la primera visita, encuentre la información práctica para conocer Espaço dos Anjos.</p><a class="eda-text-link" href="#hours-location">Ver las respuestas <span aria-hidden="true">→</span></a></div></div></section><nav aria-label="Elija un tema" class="eda-faq-topics"><div class="container"><a href="#hours-location">Horarios y ubicación</a><a href="#care-program">Cuidado e inscripción</a><a href="#daily-routine">El día de su niño</a><a href="#requests-visits">Solicitudes y visitas</a></div></nav><section aria-labelledby="hours-location-title" class="eda-faq-group" id="hours-location"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">01</span><h2 id="hours-location-title">Horarios y ubicación</h2><p>Organice su día y encuentre nuestra ubicación en Clinton.</p></div><div class="eda-faq-list"><details id="faq-hours" open=""><summary>¿Cuáles son los días y horarios de atención?</summary><div class="eda-faq-answer"><p>El horario regular de cuidado infantil es de lunes a viernes, de 7:30 a. m. a 5:30 p. m.</p></div></details><details id="faq-evenings-weekends"><summary>¿Ofrecen cuidado por la noche o los fines de semana?</summary><div class="eda-faq-answer"><p>El horario regular es de lunes a viernes, de 7:30 a. m. a 5:30 p. m. Hable con Luciene sobre los días y horarios que necesita su familia.</p></div></details><details id="faq-address"><summary>¿Dónde están ubicados?</summary><div class="eda-faq-answer"><p>Estamos en <strong>277 Greeley St, Clinton, MA 01510</strong>. Todo el cuidado se realiza en esta ubicación de Clinton. <a href="/es/guarderia-en-clinton-ma/">Visite nuestra página de ubicación</a> para ver el mapa y los detalles locales.</p></div></details><details id="faq-nearby-towns"><summary>¿Pueden comunicarse familias de otras ciudades cercanas?</summary><div class="eda-faq-answer"><p>Sí. Las familias de Clinton y de comunidades cercanas pueden consultar sobre el cuidado. Estamos únicamente en Clinton, así que compruebe si el trayecto funciona para su familia. El <a href="/es/guarderia-en-clinton-ma/#location-map">mapa</a> y las páginas de <a href="/es/guarderia-cerca-de-lancaster-ma/">Lancaster</a>, <a href="/es/guarderia-cerca-de-hudson-ma/">Hudson</a> y <a href="/es/guarderia-cerca-de-marlborough-ma/">Marlborough</a> pueden ayudarle a conocer la ubicación.</p></div></details><details id="faq-closures"><summary>¿Dónde puedo confirmar los días festivos o cierres por el clima?</summary><div class="eda-faq-answer"><p>Consulte con Luciene el calendario de cierres y las indicaciones para días de mal tiempo antes de organizarse. Este sitio no publica un calendario detallado de días festivos o días de nieve.</p></div></details></div></div></section><section aria-labelledby="care-program-title" class="eda-faq-group" id="care-program"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">02</span><h2 id="care-program-title">Cuidado e inscripción</h2><p>Edades, disponibilidad, vouchers y primeros pasos.</p></div><div class="eda-faq-list"><details id="faq-ages"><summary>¿Qué edades atienden?</summary><div class="eda-faq-answer"><p>Recibimos niños de <strong>6 meses a 5 años</strong>. El cuidado y las actividades se adaptan a cada etapa; los grupos de edad no se presentan como aulas oficiales separadas. La disponibilidad debe confirmarse con Luciene.</p></div></details><details id="faq-license"><summary>¿Espaço dos Anjos tiene licencia?</summary><div class="eda-faq-answer"><p>Sí. Espaço dos Anjos es un Family Child Care con licencia en Massachusetts a través del Department of Early Education and Care (EEC). <a href="/es/nosotros/">Conozca a Luciene y nuestra propuesta</a>.</p></div></details><details id="faq-vouchers"><summary>¿Aceptan Massachusetts Child Care Vouchers?</summary><div class="eda-faq-answer"><p>Sí. Mencione su voucher al compartir sus necesidades de cuidado. La aceptación no garantiza elegibilidad, aprobación, inscripción ni disponibilidad de una plaza.</p></div></details><details id="faq-schedule-tuition"><summary>¿Cómo puedo consultar la disponibilidad?</summary><div class="eda-faq-answer"><p>Comparta la edad de su hijo, la fecha de inicio y los días y horarios que necesita en la solicitud familiar. Luciene revisará la disponibilidad y se comunicará con usted para conversar sobre los próximos pasos.</p></div></details></div></div></section><section aria-labelledby="daily-routine-title" class="eda-faq-group" id="daily-routine"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">03</span><h2 id="daily-routine-title">El día de su niño</h2><p>Aprendizaje, comidas, juegos y una rutina acogedora.</p></div><div class="eda-faq-list"><details id="faq-routine"><summary>¿Cómo es un día en el cuidado infantil?</summary><div class="eda-faq-answer"><p>La rutina incluye llegada, juegos, historias, actividades de aprendizaje, comidas y refrigerios, tiempo al aire libre, descanso o tiempo tranquilo y salida. <a href="/es/programa/#daily-routine">Conozca la rutina diaria</a> con más detalle.</p></div></details><details id="faq-play-based"><summary>¿El aprendizaje se basa en el juego?</summary><div class="eda-faq-answer"><p>Sí. Las historias, la música, el movimiento, el arte y las actividades prácticas apoyan el aprendizaje mediante el juego. Las experiencias se adaptan a la edad y los intereses de los niños. <a href="/es/programa/">Vea nuestro programa</a>.</p></div></details><details id="faq-outdoor"><summary>¿Hay juegos al aire libre?</summary><div class="eda-faq-answer"><p>El juego al aire libre y el movimiento forman parte del programa. Puede ver el área exterior y los demás espacios reales en la página <a href="/es/nuestro-espacio/">Nuestro Espacio</a>.</p></div></details><details id="faq-meals"><summary>¿Las comidas y los refrigerios están incluidos?</summary><div class="eda-faq-answer"><p>Sí. Las comidas caseras, las frutas y los refrigerios forman parte del cuidado diario. <a href="/es/comidas/">Conozca las comidas</a> y hable con Luciene sobre las necesidades individuales de alimentación de su niño.</p></div></details><details id="faq-food-needs"><summary>¿Qué debo hacer si mi niño tiene alergias o necesidades alimentarias específicas?</summary><div class="eda-faq-answer"><p>Hable con Luciene sobre alergias, restricciones o necesidades de alimentación antes de la inscripción para conocer los ajustes que podrían ser posibles. No dé por hecho que una adaptación está disponible sin confirmarla.</p></div></details><details id="faq-rest"><summary>¿Hay tiempo para siesta o descanso?</summary><div class="eda-faq-answer"><p>Sí. La siesta y los momentos tranquilos forman parte de la rutina. Hable con Luciene sobre los hábitos de sueño y las necesidades de su niño.</p></div></details><details id="faq-photos"><summary>¿Las fotos del sitio muestran su cuidado infantil real?</summary><div class="eda-faq-answer"><p>Sí. Las fotografías muestran Espaço dos Anjos. Las actividades y la organización de los espacios pueden cambiar con el tiempo. <a href="/es/nuestro-espacio/">Conozca nuestro espacio</a>.</p></div></details></div></div></section><section aria-labelledby="requests-visits-title" class="eda-faq-group" id="requests-visits"><div class="container"><div class="eda-section-heading"><span class="eda-kicker">04</span><h2 id="requests-visits-title">Solicitudes y visitas</h2><p>Conozca el primer paso y lo que sucede después.</p></div><div class="eda-faq-list"><details id="faq-request"><summary>¿Qué es la solicitud familiar (Family Request)?</summary><div class="eda-faq-answer"><p>Es el primer paso en línea para compartir información sobre su niño, su horario y el cuidado que necesita. Inicia una conversación con Luciene; no es una reserva inmediata. <a href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">Comience su solicitud</a>.</p></div></details><details id="faq-review"><summary>¿Quién revisa mi solicitud y qué sucede después?</summary><div class="eda-faq-answer"><p>Luciene revisa las necesidades de su familia y la disponibilidad, y luego se comunica con usted para responder sus preguntas y conversar sobre los próximos pasos.</p></div></details><details id="faq-availability"><summary>¿Enviar la solicitud reserva una plaza?</summary><div class="eda-faq-answer"><p>No. La solicitud no garantiza disponibilidad, inscripción ni una visita confirmada. Luciene hablará con su familia sobre las opciones después de revisar la información.</p></div></details><details id="faq-visit"><summary>¿Puedo visitar antes de decidir?</summary><div class="eda-faq-answer"><p>Sí. Después de conversar sobre sus necesidades y la disponibilidad, podemos acordar una visita. Luciene confirmará los detalles directamente con usted.</p></div></details><details id="faq-help"><summary>¿Cómo puedo pedir ayuda o hablar con Luciene?</summary><div class="eda-faq-answer"><p>Llame o envíe un mensaje de texto al <a href="tel:+17742328156">(774) 232-8156</a>, o escriba a <a href="mailto:espacodosanjos.chilcare@gmail.com">espacodosanjos.chilcare@gmail.com</a>. Use la <a href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">solicitud familiar</a> para compartir las necesidades de cuidado de su niño.</p></div></details></div></div></section><section aria-labelledby="final-tour-title" class="final-tour" id="tour">
 <div class="container">
 <div class="final-tour__wrapper">
 <!-- =========================================
                  LEFT CONTENT
             ========================================== -->
 <div class="final-tour__content">
-<span class="final-tour__eyebrow" data-i18n="tour.eyebrow">¿Busca Cuidado Infantil?</span>
-<h2 class="final-tour__title" data-i18n="tour.title" id="final-tour-title">Cuéntenos Sobre Su Familia</h2>
-<p class="final-tour__description" data-i18n="tour.description">Si busca cuidado infantil, comience respondiendo algunas preguntas breves sobre su hijo, el horario y las necesidades de su familia.</p>
+<span class="final-tour__eyebrow" data-i18n="tour.eyebrow">Su Próximo Paso</span>
+<h2 class="final-tour__title" data-i18n="tour.title" id="final-tour-title">¿Busca cuidado infantil en Clinton?</h2>
+<p class="final-tour__description" data-i18n="tour.description">Comparta la edad de su hijo, la fecha de inicio que busca y el horario que necesita. Luciene se comunicará con usted para hablar sobre disponibilidad y responder sus preguntas.</p>
 <!-- DESKTOP ONLY -->
 <ul class="final-tour__list">
-<li data-i18n="tour.item1">Cuéntenos sobre su hijo</li>
-<li data-i18n="tour.item2">Comparta su horario y necesidades de cuidado</li>
-<li data-i18n="tour.item3">Envíe su información de contacto</li>
+<li data-i18n="tour.item1">Comparta algunos detalles sobre su hijo</li>
+<li data-i18n="tour.item2">Hable con Luciene sobre sus necesidades</li>
+<li data-i18n="tour.item3">Acuerden una visita</li>
 </ul>
 </div>
 <!-- =========================================
@@ -386,18 +369,18 @@
             ========================================== -->
 <div class="final-tour__card">
 <div class="final-tour__card-header">
-<span class="final-tour__card-badge" data-i18n="tour.card.badge">Primer Paso</span>
-<h3 data-i18n="tour.card.title">Envíe Su Solicitud de Interés</h3>
-<p data-i18n="tour.card.subtitle">Revisaremos su información y nos comunicaremos sobre disponibilidad y próximos pasos.</p>
+<span class="final-tour__card-badge" data-i18n="tour.card.badge">Un Primer Contacto</span>
+<h3 data-i18n="tour.card.title">Conozcamos lo que su familia necesita.</h3>
+<p data-i18n="tour.card.subtitle">Comience con una solicitud breve o envíe un mensaje a Luciene si tiene una pregunta.</p>
 </div>
 <div class="final-tour__primary-actions">
 <a class="final-tour__action final-tour__action--schedule" data-family-request-link="" href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">
-<svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#arrow-right"></use></svg>
-<span data-i18n="tour.booking.button">Enviar solicitud</span>
+
+<span data-i18n="tour.booking.button">Consultar Disponibilidad</span>
 </a>
 <a class="final-tour__action final-tour__action--text" href="sms:+17742328156">
 <svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#message"></use></svg>
-<span data-i18n="contact.text">Enviar Mensaje</span>
+<span data-i18n="contact.text">Mensaje a Luciene</span>
 </a>
 </div>
 <!-- PHONE -->
@@ -413,17 +396,7 @@
 </span>
 </a>
 <!-- EMAIL -->
-<a class="final-tour__contact-item" href="mailto:espacodosanjos.chilcare@gmail.com">
-<span aria-hidden="true" class="final-tour__contact-icon final-tour__contact-icon--green">
-<svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#envelope"></use></svg>
-</span>
-<span class="final-tour__contact-content">
-<strong data-i18n="tour.email">Correo electrónico</strong>
-<span>
-                            espacodosanjos.chilcare@gmail.com
-                        </span>
-</span>
-</a>
+
 <!-- LOCATION -->
 <div class="final-tour__contact-item">
 <span aria-hidden="true" class="final-tour__contact-icon final-tour__contact-icon--yellow">
@@ -435,32 +408,23 @@
 </span>
 </div>
 <!-- HOURS -->
-<div class="final-tour__contact-item">
-<span aria-hidden="true" class="final-tour__contact-icon final-tour__contact-icon--pink">
-<svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#clock"></use></svg>
-</span>
-<span class="final-tour__contact-content">
-<strong data-i18n="visit.hoursTitle">Horarios para Visitas</strong>
-<span data-i18n="visit.hoursWeekdays">Lunes a viernes: 5:30 PM–8:00 PM</span>
-<span data-i18n="visit.hoursWeekend">Sábado y domingo: 9:00 AM–5:00 PM</span>
-</span>
-</div>
-<small class="final-tour__footer" data-i18n="tour.footer">Enviar la solicitud no garantiza la inscripción ni la disponibilidad de cupo.</small>
+
+<small class="final-tour__footer" data-i18n="tour.footer">La disponibilidad y las visitas se confirman directamente con Luciene.</small>
 </div>
 </div>
 </div>
 </section></main><div class="floating-booking" data-floating-booking="">
 <div aria-hidden="true" class="floating-booking__menu" id="floating-booking-menu">
-<a class="floating-booking__option floating-booking__option--schedule" href="#tour">
+<a class="floating-booking__option floating-booking__option--schedule" data-family-request-link="" href="https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care">
 <svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#arrow-right"></use></svg>
-<span data-i18n="contact.scheduleOnline">Comience Aquí</span>
+<span data-i18n="contact.scheduleOnline">Consultar Cuidado</span>
 </a>
 <a class="floating-booking__option" href="sms:+17742328156">
 <svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#message"></use></svg>
-<span data-i18n="contact.text">Enviar Mensaje</span>
+<span data-i18n="contact.text">Mensaje a Luciene</span>
 </a>
 </div>
-<button aria-controls="floating-booking-menu" aria-expanded="false" aria-label="Comience Aquí" class="floating-booking__toggle" data-i18n-aria-label="visit.schedule" type="button">
+<button aria-controls="floating-booking-menu" aria-expanded="false" aria-label="Consultar Cuidado" class="floating-booking__toggle" data-i18n-aria-label="visit.schedule" type="button">
 <svg aria-hidden="true" class="icon"><use href="/assets/icons/ui-icons.svg#arrow-right"></use></svg>
 </button>
 </div><footer class="footer">
@@ -549,5 +513,5 @@
 </p>
 </div>
 </div>
-</footer><script src="/assets/js/config.js?v=20260923-reset1"></script><script src="/assets/js/main.js?v=20260923-reset1"></script><script src="/assets/js/floating-booking.js?v=20260923-reset1"></script><script src="/assets/js/languages.js?v=20260923-reset1"></script><script src="/assets/js/enrollment.js?v=20260923-reset1"></script><script src="/assets/js/site-update.js?v=20260923-reset1"></script></body>
+</footer><script src="/assets/js/config.js?v=20260923-reset1"></script><script src="/assets/js/main.js?v=20260923-reset1"></script><script src="/assets/js/floating-booking.js?v=20260923-reset1"></script><script src="/assets/js/languages.js?v=20261128-1"></script><script src="/assets/js/enrollment.js?v=20260923-reset1"></script><script src="/assets/js/site-update.js?v=20260923-reset1"></script></body>
 </html>
