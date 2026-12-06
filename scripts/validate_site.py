@@ -109,13 +109,15 @@ def main():
                     if not any(n.attrs.get('href') == destination and n.text.strip() for n in d.tags('a')): issue(p,'Redirect missing visible fallback')
             continue
         is_request = p.parent.name == 'family-request'
-        required_ids = ['site-header', 'mobile-menu-overlay', 'main-content']
+        is_enrollment = p.relative_to(root).as_posix() == 'enrollment/index.html'
+        required_ids = ['site-header', 'main-content']
+        required_ids += ['enrollment-menu'] if is_enrollment else ['mobile-menu-overlay']
         required_ids += ['family-request-form', 'request-help'] if is_request else ['tour']
         for id_ in required_ids:
             if len(d.ids(id_)) != 1: issue(p,f'Expected one #{id_}')
         if is_request and d.classes('final-tour'):
             issue(p,'Family Request must use the help block, not the enrollment CTA')
-        for cls in ['footer','language-selector','floating-booking']:
+        for cls in (['landing-footer','language-options'] if is_enrollment else ['footer','language-selector','floating-booking']):
             if len(d.classes(cls)) != 1: issue(p,f'Expected one .{cls}')
         ids=Counter(n.attrs.get('id') for n in d.nodes if n.attrs.get('id'))
         for id_,count in ids.items():

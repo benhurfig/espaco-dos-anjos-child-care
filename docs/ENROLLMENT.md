@@ -1,0 +1,47 @@
+# Enrollment landing
+
+Route: `/enrollment/`. English by default; Portuguese through `?lang=pt` or the menu. One canonical and one sitemap entry. A language choice uses a real page navigation, avoiding synthetic history pageviews; it retains campaign parameters and the session's cookie choice.
+
+## Family request integration
+
+All four visit CTAs open the **existing** `https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care` flow in the same tab. Five incoming UTM values are retained as a group. Unknown query fields, personal fields, company overrides, and arbitrary redirects are not forwarded.
+
+The landing does not duplicate SmartMate's form, collect family details, create appointments, or announce successful submissions. The initial five-field prototype was removed because the current SmartMate contract requires additional child/care information. A tour remains subject to direct confirmation from Luciene.
+
+The existing SmartMate form has its own English/Portuguese selector. It does not honor a `lang=pt` URL parameter in the inspected version; the landing explains that the form has a language menu. The landing itself preserves the chosen language.
+
+## Measurement
+
+Public configuration is in `assets/js/enrollment-config.js`:
+
+- Existing GA4 stream: `G-LD62J5RD1Z`.
+- Meta: `META_PIXEL_ID: "XXX"`; no Meta library or Pixel initialization until a real numeric ID is configured and optional tracking consent is granted.
+- GA4 landing events: `page_view`, `landing_view`, `tour_request_open`.
+- Future valid Pixel: `PageView`, `ViewContent`, scoped with `trackSingle` and automatic Pixel configuration disabled.
+- Default tracking is off. Consent withdrawal and Global Privacy Control are respected. Local/preview hosts do not send measurement events.
+- Explicit pageview with `send_page_view: false`; duplicate consent or click callbacks are deduplicated within the document.
+- `page_type=enrollment`, selected `language`, safe `campaign_name`, and `lead_source=meta_ads` only when the source and medium identify paid Meta traffic. GA campaign fields are explicitly supplied because the reported page URL excludes arbitrary query values.
+- No family details are read by tracking code. No `FormStart`, `form_start`, `Lead`, `generate_lead`, `tour_request_submitted`, or `Schedule` is fired merely for opening the external form.
+
+Actual start and submission measurement remains in SmartMate. Its inspected analytics source uses `family_request_start` and `family_request_submit`, with confirmed submissions checked against the existing RPC receipt; Meta `Lead` requires the company's real Pixel. No SmartMate analytics or GA property configuration was changed. The requested alternate conversion event names are not newly installed on the external form.
+
+## Verification
+
+Run:
+
+```sh
+node scripts/build-css.js
+python3 scripts/validate_site.py
+python3 scripts/check-enrollment.py
+node --test scripts/test-enrollment.js
+```
+
+The full validator includes all old pages and checks the new landing's deliberately simpler header/footer layout separately. Only the sitemap and validator were changed among existing tracked files. The generated shared CSS remains identical.
+
+Browser checks cover both landing languages, menu/keyboard navigation, responsive layout, real images, CTA handoff with all five UTMs, and required-field validation in the existing SmartMate form. No real family/contact was submitted, because a safe separate SmartMate test environment was not available. Conversion receipt, email delivery, and real GA DebugView/Meta delivery have not been tested in this release; local tracking sinks verify event/consent behavior without recording false conversions.
+
+## Photos and deployment
+
+Put approved real replacement photos in `assets/images/enrollment-replacements/` and follow its README. Existing shared photos are reused unchanged.
+
+Deploy via the existing Cloudflare **Pages** project `espaco-dos-anjos-child-care`, GitHub repo `benhurfig/espaco-dos-anjos-child-care`, production branch `main`. Its build command is blank and output directory is `.`. There is also a separate legacy Worker with the same name and failed builds; it is not the custom-domain website and must not be used for this release.
