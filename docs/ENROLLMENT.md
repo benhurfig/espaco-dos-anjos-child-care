@@ -16,8 +16,8 @@ Public configuration is in `assets/js/enrollment-config.js`:
 
 - Existing GA4 stream: `G-LD62J5RD1Z`.
 - Meta: `META_PIXEL_ID: "XXX"`; no Meta library or Pixel initialization until a real numeric ID is configured and optional tracking consent is granted.
-- GA4 landing events: `page_view`, `landing_view`, `family_request_click`.
-- Future valid Pixel: `PageView`, `ViewContent`, scoped with `trackSingle` and automatic Pixel configuration disabled.
+- GA4 landing events: `page_view`, `landing_view`, `family_request_click`, `text_us_click`, `review_click`.
+- Future valid Pixel: `PageView` and `ViewContent` through `trackSingle`, plus custom `family_request_click` through `trackSingleCustom`. Automatic Pixel configuration remains disabled.
 - Default tracking is off. Consent withdrawal and Global Privacy Control are respected. Local/preview hosts do not send measurement events.
 - Explicit pageview with `send_page_view: false`; duplicate consent or click callbacks are deduplicated within the document.
 - `page_type=enrollment`, selected `language`, safe `campaign_name`, and `lead_source=meta_ads` only when the source and medium identify paid Meta traffic. GA campaign fields are explicitly supplied because the reported page URL excludes arbitrary query values.
@@ -48,4 +48,14 @@ Deploy via the existing Cloudflare **Pages** project `espaco-dos-anjos-child-car
 
 ## December 7 update
 
-Six sections: hero, reasons to choose the daycare, real-photo gallery, three verified Google reviews, Luciene, and the final family-request CTA. Source notes are in `enrollment/REVIEWS.md`. Availability is maintained in `OPENINGS_AVAILABLE` in `assets/js/enrollment-config.js` (use `null` to hide). The SMS link is `sms:+17742328156`. No Home/shared-page files are changed by this update. The click event is informational, not a final conversion; no GA key-event setting is changed. Core Web Vitals field data are not inferred from local layout checks.
+Six sections: hero, reasons to choose the daycare, real-photo gallery, three verified Google reviews, Luciene, and the final family-request CTA. Source notes are in `enrollment/REVIEWS.md`. Availability uses the non-numeric limited-openings copy; `OPENINGS_AVAILABLE` is `null` and is no longer read by the UI. The SMS link is `sms:+17742328156`. No Home/shared-page files are changed by this update. The click event is informational, not a final conversion; no GA key-event setting is changed. Core Web Vitals field data are not inferred from local layout checks.
+
+## Final consent and measurement adjustments
+
+The optional cookie notice sits in normal document flow immediately after the hero. It never overlays photos, links or CTAs. Preferences can be reopened from the sticky header's menu or the footer; “Decline” also withdraws previous consent. GPC prevents optional tracking, disables the Allow control and explains the browser signal when preferences are opened. Consent remains session-scoped as before. No shared-site cookie controls are changed.
+
+All five GA4 event types and the three prepared Meta event types are deduplicated per document. Refused clicks are not replayed after later consent. SMS clicks mean only intent to open a composer, so neither `Contact` nor `Lead` nor `Schedule` is emitted. The SMS and review listeners do not read phone numbers, names, email addresses, child information or link URLs into event payloads. The actual Pixel stays `XXX` and never loads Meta. A preexisting `fbq` is left untouched and receives no landing events.
+
+The five UTMs are forwarded unchanged to the fixed SmartMate company URL. GA4 linker configuration alone does not prove cross-domain attribution: the destination must also have compatible GA4/tag configuration, consent and linker support, and browser restrictions can affect continuity. Only arrival of the UTMs in the destination URL has been verified, not storage in a submitted request or stitching in GA4. SmartMate remains responsible for a confirmed-submission Lead; any future browser Pixel plus Conversions API setup must share the same event name and stable event_id from that successful request, rather than generating a Lead on departure from this page. No such backend integration was added here.
+
+Hero review badge: public profile displayed 5.0 from 5 reviews when rechecked on December 7, 2026. The badge includes that verification date and links to the public profile. It uses text and stars only, with no Google logo or approval claim.

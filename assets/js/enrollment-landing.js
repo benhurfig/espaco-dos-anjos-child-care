@@ -3,14 +3,14 @@
   const portuguese = {
     skip: "Ir para o conteúdo principal",
     brandLabel: "Espaço dos Anjos Child Care — Início", checkAvailability: "Consultar disponibilidade", startRequest: "Enviar solicitação da família", openMenu: "Abrir menu", closeMenu: "Fechar menu", navLabel: "Menu principal", languageLabel: "Idioma", about: "Sobre", ourSpace: "Nosso espaço",
-    licensedLocation: "CUIDADO INFANTIL FAMILIAR LICENCIADO · CLINTON, MA", enrolling: "MATRÍCULAS ABERTAS", heroTitle: "Um lugar acolhedor para aprender, brincar e crescer.", heroDescription: "Conheça um cuidado infantil carinhoso e atencioso em um ambiente familiar acolhedor, onde os pequenos participam de atividades significativas, vivem rotinas familiares e têm espaço para crescer.", explore: "Conheça nosso espaço",
-    heroAlt: "Sala iluminada com alfabeto na parede, brinquedos e mesas infantis no Espaço dos Anjos", photoCaption: "Um olhar para nosso espaço em Clinton",
+    licensedLocation: "CUIDADO INFANTIL FAMILIAR LICENCIADO · CLINTON, MA", enrolling: "MATRÍCULAS ABERTAS — VAGAS LIMITADAS", limitedOpenings: "Há disponibilidade limitada. Entre em contato para saber mais sobre o cuidado infantil para sua família.", heroTitle: "Um lugar acolhedor para aprender, brincar e crescer.", heroDescription: "Conheça um cuidado infantil carinhoso e atencioso em um ambiente familiar acolhedor, onde os pequenos participam de atividades significativas, vivem rotinas familiares e têm espaço para crescer.", explore: "Conheça nosso espaço",
+    heroAlt: "Sala iluminada com alfabeto na parede, brinquedos e mesas infantis no Espaço dos Anjos", googleReviews: "Avaliações no Google", verifiedRating: "5,0 em 5 avaliações · conferido em 7 dez. 2026",
     whyFamilies: "POR QUE AS FAMÍLIAS NOS ESCOLHEM", special: "Um lugar pequeno, com muito amor.", specialIntro: "Toda criança merece se sentir segura, apoiada e incentivada a descobrir algo novo.", careTitle: "Atenção em pequenos grupos", careText: "Atenção individual e rotinas familiares em um ambiente com jeito de casa.", playTitle: "Aprender brincando", playText: "Atividades criativas, histórias, exploração e aprendizado prático ao longo do dia.", welcomeTitle: "Um espaço carinhoso e acolhedor", welcomeText: "Um ambiente confortável, pensado para brincar, aprender e fazer descobertas todos os dias.",
     ourDaycare: "NOSSO ESPAÇO", spaceTitle: "Veja onde os pequenos momentos acontecem.", spaceIntro: "Conheça os espaços onde as crianças aprendem, exploram, brincam e passam o dia.", classroomAlt: "Brinquedos e mesas infantis na sala de atividades", classroomCaption: "Sala de atividades", learningAlt: "Prateleiras baixas com brinquedos e tapete no cantinho de atividades", learningCaption: "Ambiente de aprendizagem", outdoorAlt: "Área externa com brinquedos de rodinhas e uma pequena mesa de piquenique", outdoorCaption: "Descobertas ao ar livre",
     parentReviews: "AVALIAÇÕES DAS FAMÍLIAS", reviewsTitle: "Palavras de carinho das nossas famílias.", fiveStars: "5 de 5 estrelas", googleReview: "Avaliação no Google", originalExcerpt: "Trecho traduzido do inglês", geisaExcerpt: "Trecho original em português", joanitaQuote: "“Meu filho frequentou esta creche por um ano, e foi uma experiência maravilhosa.”", vanessaQuote: "“Selena adora ir para a Luciene! Sempre nos sentimos seguros sabendo que Selena está lá e felizes por tê-la encontrado!”", geisaQuote: "“A Luciene é uma educadora excepcional, muito carinhosa, atenciosa e dedicada às crianças.”", readReviews: "Leia as avaliações no Google", newTab: " (abre em uma nova aba)",
     familiarFace: "UM ROSTO FAMILIAR, TODOS OS DIAS", providerTitle: "Conheça a Luciene, responsável pelo cuidado infantil.", providerText: "No Espaço dos Anjos Child Care, a Luciene cria um ambiente acolhedor onde as crianças recebem cuidado atencioso, participam de atividades significativas no dia a dia e têm a oportunidade de aprender e crescer no próprio ritmo.", lucieneAlt: "Luciene sentada na sala de atividades com fantoches", licensedCare: "Cuidado infantil familiar licenciado",
     nextStep: "VAMOS COMEÇAR UMA CONVERSA", requestTitle: "Procurando cuidado infantil em Clinton?", requestIntro: "Conte um pouco sobre sua criança e as necessidades de cuidado da sua família. A Luciene vai analisar sua solicitação e entrar em contato para conversar sobre disponibilidade e os próximos passos.", stepOne: "Conte sobre sua família", stepTwo: "A Luciene analisa sua solicitação", stepThree: "Conversem sobre disponibilidade e próximos passos", textLuciene: "Mensagem para Luciene", requestNote: "O envio de uma solicitação não garante a matrícula.", privacy: "Política de Privacidade",
-    cookieSettings: "Preferências de cookies", cookieLabel: "Preferências de cookies", cookieTitle: "Suas escolhas de privacidade", cookieText: "Com sua permissão, usamos cookies opcionais de análise e publicidade para entender as visitas e melhorar nossas campanhas. Você pode recusar e continuar enviando uma solicitação da família.", allowCookies: "Permitir cookies opcionais", declineCookies: "Recusar cookies opcionais",
+    cookieSettings: "Preferências de privacidade", cookieLabel: "Preferências de privacidade", cookieTitle: "Suas escolhas de privacidade", cookieText: "Cookies opcionais de análise e publicidade ficam desativados até você permitir. Altere ou retire seu consentimento a qualquer momento nas preferências de privacidade.", gpcNote: "O sinal de privacidade do seu navegador mantém o rastreamento opcional desativado.", allowCookies: "Permitir", declineCookies: "Recusar", allowCookiesLabel: "Permitir cookies opcionais", declineCookiesLabel: "Recusar ou retirar o consentimento para cookies opcionais",
   };
   const english = { closeMenu: "Close menu" };
   const bindings = [["data-copy", "textContent"], ["data-alt", "alt"], ["data-label", "aria-label"], ["data-placeholder", "placeholder"]];
@@ -25,11 +25,6 @@
   const toggle = document.querySelector(".menu-toggle");
   const copy = key => (language === "pt" ? portuguese[key] : english[key]) || english[key] || "";
   function closeMenu(focus = false) { menu.hidden = true; toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", copy("openMenu")); if (focus) toggle.focus(); }
-  function availabilityText(count, lang) {
-    if (!Number.isInteger(count) || count < 1) return "";
-    if (lang === "pt") return count === 1 ? "1 vaga disponível no momento" : `${count} vagas disponíveis no momento`;
-    return count === 1 ? "1 Opening Currently Available" : `${count} Openings Currently Available`;
-  }
   function setLanguage(next) {
     language = next === "pt" ? "pt" : "en";
     document.documentElement.lang = language;
@@ -45,9 +40,6 @@
     document.querySelector('meta[property="og:title"]').content = document.title;
     document.querySelector('meta[property="og:locale"]').content = language === "pt" ? "pt_BR" : "en_US";
     document.querySelector('meta[property="og:image:alt"]').content = copy("heroAlt");
-    const availability = document.getElementById("availability-note");
-    availability.textContent = availabilityText(window.ENROLLMENT_CONFIG.OPENINGS_AVAILABLE, language);
-    availability.hidden = !availability.textContent;
     storage.set("eda:enrollment:language", language);
     closeMenu();
   }
@@ -73,20 +65,38 @@
   const cookiePanel = document.getElementById("cookie-panel");
   const decision = storage.get(consentKey);
   const gpc = navigator.globalPrivacyControl === true;
-  cookiePanel.hidden = gpc || decision === "granted" || decision === "denied";
+  const privacyButtons = [...document.querySelectorAll("[data-cookie-settings]")];
+  let returnFocus = null;
+  function showPreferences(show) {
+    cookiePanel.hidden = !show;
+    privacyButtons.forEach(button => button.setAttribute("aria-expanded", String(show)));
+  }
+  document.getElementById("gpc-note").hidden = !gpc;
+  cookiePanel.querySelector('[data-consent="granted"]').disabled = gpc;
+  showPreferences(!gpc && decision !== "granted" && decision !== "denied");
   tracker.consent(!gpc && decision === "granted");
   document.querySelectorAll("[data-consent]").forEach(button => button.addEventListener("click", () => {
     const granted = button.dataset.consent === "granted" && !gpc;
     storage.set(consentKey, granted ? "granted" : "denied");
     tracker.consent(granted);
-    cookiePanel.hidden = true;
-    document.getElementById("cookie-settings").focus({ preventScroll: true });
+    showPreferences(false);
+    // Return to the opener without jumping to the footer after a first choice.
+    (returnFocus || document.querySelector(".hero [data-request-link]")).focus({ preventScroll: true });
+    returnFocus = null;
   }));
-  document.getElementById("cookie-settings").addEventListener("click", () => { cookiePanel.hidden = false; cookiePanel.querySelector("button").focus({ preventScroll: true }); });
+  privacyButtons.forEach(button => button.addEventListener("click", () => {
+    returnFocus = button.closest("nav") ? toggle : button;
+    closeMenu();
+    showPreferences(true);
+    cookiePanel.querySelector(gpc ? '[data-consent="denied"]' : "button").focus({ preventScroll: true });
+    cookiePanel.scrollIntoView({ block: "center", behavior: "instant" });
+  }));
 
   const destination = window.EnrollmentTracking.requestDestination(location.search);
   document.querySelectorAll("[data-request-link]").forEach(link => {
     link.href = destination;
     link.addEventListener("click", () => tracker.openRequest());
   });
+  document.querySelectorAll("[data-text-link]").forEach(link => link.addEventListener("click", () => tracker.textUs()));
+  document.querySelectorAll("[data-review-link]").forEach(link => link.addEventListener("click", () => tracker.openReviews()));
 })();

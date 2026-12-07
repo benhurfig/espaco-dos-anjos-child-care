@@ -84,10 +84,10 @@
       gaEvents.add(key);
       win.gtag("event", name, { send_to: gaId, page_location: CANONICAL, page_referrer: "", ...params() });
     }
-    function meta(name, key = name) {
+    function meta(name, key = name, custom = false) {
       if (!enabled() || !metaReady || metaEvents.has(key)) return;
       metaEvents.add(key);
-      win.fbq("trackSingle", pixelId, name, params());
+      win.fbq(custom ? "trackSingleCustom" : "trackSingle", pixelId, name, params());
     }
     return {
       consent(granted) {
@@ -107,6 +107,15 @@
         // Leaving the landing is neither a form interaction nor a conversion.
         // The existing SmartMate form owns its real start/submit events.
         ga("family_request_click");
+        meta("family_request_click", "family_request_click", true);
+      },
+      textUs() {
+        // An SMS link click is measurable; sending or delivery is not.
+        // Do not claim Contact, Lead or Schedule from opening a message composer.
+        ga("text_us_click");
+      },
+      openReviews() {
+        ga("review_click");
       }
     };
   }

@@ -26,15 +26,15 @@ test("preserves complete campaign values for backend handoff", () => {
   assert.equal(new URL(requestDestination('?utm_campaign='+encodeURIComponent(value))).searchParams.get('utm_campaign'),value);
 });
 test("no tracker or events before consent, or after denial", () => {
-  const s = setup(); s.tracker.openRequest(); s.tracker.consent(false);
+  const s = setup(); s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews(); s.tracker.consent(false);
   assert.equal(s.scripts.length, 0); assert.equal(s.events().length, 0); assert.equal(s.meta().length, 0);
 });
 test("local QA never loads live measurement scripts even after consent", () => {
-  const s = setup({ hostname: "127.0.0.1", pixel: "123456789012345" }); s.tracker.consent(true); s.tracker.openRequest();
+  const s = setup({ hostname: "127.0.0.1", pixel: "123456789012345" }); s.tracker.consent(true); s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews();
   assert.equal(s.scripts.length, 0); assert.equal(s.events().length, 0);
 });
 test("global privacy control prevents both analytics and advertising", () => {
-  const s = setup({ gpc: true, pixel: "123456789012345" }); s.tracker.consent(true); s.tracker.openRequest();
+  const s = setup({ gpc: true, pixel: "123456789012345" }); s.tracker.consent(true); s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews();
   assert.equal(s.scripts.length, 0); assert.equal(s.events().length, 0);
 });
 test("XXX never initializes a pixel or loads Meta's library", () => {
@@ -76,7 +76,7 @@ test("consent withdrawal stops events; regrant does not repeat page events", () 
 });
 test("future valid Pixel is isolated and has no automatic configuration", () => {
   const s = setup({ pixel: "123456789012345" }); s.tracker.consent(true); s.tracker.openRequest(); s.tracker.consent(true);
-  assert.deepEqual(s.meta().filter(a => a[0].startsWith("track")).map(a => a[2]), ["PageView", "ViewContent"]);
+  assert.deepEqual(s.meta().filter(a => a[0].startsWith("track")).map(a => a[2]), ["PageView", "ViewContent", "family_request_click"]);
   assert.ok(s.meta().some(a => a[0] === "set" && a[1] === "autoConfig" && a[2] === false));
 });
 test("all visible landing copy and labels have a Portuguese translation",()=>{
@@ -86,4 +86,49 @@ test("all visible landing copy and labels have a Portuguese translation",()=>{
   const keys=[...html.matchAll(/data-(?:copy|alt|label|placeholder)="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(keys.filter(k=>!pt[k]),[]);
   assert.equal(/history\.(pushState|replaceState)/.test(js),false);
+});
+
+
+test("new click events are deduplicated across all CTAs and preference changes", () => {
+  const s = setup({ pixel: "123456789012345" });
+  s.tracker.consent(true);
+  for (let i=0; i<2; i++) { s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews(); }
+  s.tracker.consent(false); s.tracker.consent(true);
+  s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews();
+  assert.deepEqual(s.events().map(e=>e[1]), ['page_view','landing_view','family_request_click','text_us_click','review_click']);
+  const custom=s.meta().filter(e=>e[0]==='trackSingleCustom');
+  assert.equal(custom.length,1);
+  assert.deepEqual(custom[0].slice(0,3),['trackSingleCustom','123456789012345','family_request_click']);
+  assert.equal(s.meta().filter(e=>e[0]==='trackSingle'&&e[2]==='family_request_click').length,0);
+  for (const name of ['Contact','Lead','Schedule']) assert.equal(s.meta().some(e=>e[2]===name),false);
+});
+test("denied SMS and review clicks are not replayed after consent", () => {
+  const s=setup({pixel:'123456789012345'});
+  s.tracker.textUs(); s.tracker.openReviews(); s.tracker.openRequest(); s.tracker.consent(true);
+  assert.deepEqual(s.events().map(e=>e[1]),['page_view','landing_view']);
+  s.tracker.consent(false); s.tracker.textUs(); s.tracker.openReviews(); s.tracker.openRequest();
+  assert.deepEqual(s.events().map(e=>e[1]),['page_view','landing_view']);
+  s.tracker.consent(true);
+  assert.deepEqual(s.events().map(e=>e[1]),['page_view','landing_view']);
+});
+test("a changed GPC signal blocks new clicks even after consent", () => {
+  const s=setup({pixel:'123456789012345'}); s.tracker.consent(true);
+  s.win.navigator.globalPrivacyControl=true;
+  s.tracker.textUs(); s.tracker.openReviews(); s.tracker.openRequest(); s.tracker.consent(true);
+  assert.deepEqual(s.events().map(e=>e[1]),['page_view','landing_view']);
+  assert.ok(s.meta().some(e=>e[0]==='consent'&&e[1]==='revoke'));
+});
+test("existing third-party Pixels are not initialized or sent landing events", () => {
+  const s=setup({pixel:'123456789012345'}); const foreignCalls=[];
+  const foreign=(...args)=>foreignCalls.push(args); s.win.fbq=foreign;
+  s.tracker.consent(true); s.tracker.openRequest(); s.tracker.textUs(); s.tracker.openReviews();
+  assert.equal(s.win.fbq,foreign); assert.deepEqual(foreignCalls,[]);
+  assert.equal(s.scripts.some(e=>e.id==='enrollment-meta'),false);
+});
+test("new marketing click payloads never include contact or child fields", () => {
+  const s=setup({pixel:'123456789012345',attribution:{...campaign,email:'parent@example.com',phone:'9785550101',child_name:'PrivateChild'},language:'pt'});
+  s.tracker.consent(true); s.tracker.textUs(); s.tracker.openReviews(); s.tracker.openRequest();
+  for (const event of s.events()) assert.deepEqual(Object.keys(event[2]).sort(),['send_to','page_location','page_referrer','page_type','language','lead_source','campaign_name'].sort());
+  const output=JSON.stringify([s.events(),s.meta()]);
+  for (const personal of ['parent@example.com','9785550101','PrivateChild']) assert.equal(output.includes(personal),false);
 });
