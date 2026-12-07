@@ -106,7 +106,7 @@
       openRequest() {
         // Leaving the landing is neither a form interaction nor a conversion.
         // The existing SmartMate form owns its real start/submit events.
-        ga("tour_request_open");
+        ga("family_request_click");
       }
     };
   }

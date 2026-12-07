@@ -2,14 +2,15 @@
   "use strict";
   const portuguese = {
     skip: "Ir para o conteúdo principal",
-    brandLabel: "Espaço dos Anjos Child Care — Início", schedule: "Agende uma visita", openMenu: "Abrir menu", closeMenu: "Fechar menu", navLabel: "Menu principal", languageLabel: "Idioma", about: "Sobre", ourSpace: "Nosso espaço",
-    enrolling: "MATRÍCULAS ABERTAS", heroTitle: "Um lugar acolhedor para os pequenos aprenderem e crescerem", heroDescription: "Conheça um ambiente de cuidado infantil carinhoso e acolhedor em Clinton, Massachusetts.", explore: "Conheça nosso espaço", heroNote: "Conheça o ambiente. Conte um pouco sobre sua família.",
-    heroAlt: "Sala iluminada com alfabeto na parede, brinquedos e mesas infantis no Espaço dos Anjos", photoCaption: "Um olhar para nossa daycare em Clinton", littleMoments: "PEQUENOS MOMENTOS, TODOS OS DIAS", special: "O que torna nossa daycare especial?", specialIntro: "Um lugar familiar para brincar, descobrir e receber carinho.",
-    careTitle: "Cuidado com carinho", careText: "A atenção e as rotinas familiares ajudam os pequenos a se sentirem em casa.", playTitle: "Aprender brincando", playText: "Histórias, arte e atividades práticas abrem espaço para a curiosidade e as descobertas do dia a dia.", welcomeTitle: "Um ambiente acolhedor", welcomeText: "Espaços organizados com cuidado para brincar, aprender e viver momentos tranquilos ao longo do dia.",
-    realSpaces: "ESPAÇO PARA SER CRIANÇA", spaceIntro: "Conheça os ambientes onde as crianças brincam, aprendem e passam o dia.", classroomAlt: "Brinquedos e mesas infantis na sala de atividades", classroomCaption: "Espaço para pequenas descobertas", learningAlt: "Prateleiras baixas com brinquedos e tapete no cantinho de atividades", learningCaption: "Brincadeiras ao alcance", outdoorAlt: "Área externa com brinquedos de rodinhas e uma pequena mesa de piquenique", outdoorCaption: "Um pouco de ar livre",
-    nextStep: "VAMOS NOS CONHECER", comeSee: "Venha conhecer nosso espaço", tourIntro: "Adoraríamos conhecer sua família. Conte um pouco sobre o que vocês procuram e entraremos em contato para conversar sobre uma visita.", stepOne: "Compartilhe algumas informações", stepTwo: "Converse com a Luciene", stepThree: "Combinem uma visita", tourNote: "Enviar uma solicitação não confirma uma visita nem uma matrícula. A Luciene entrará em contato com sua família.", preferCall: "Prefere conversar?",
-    requestTitle: "Vamos conhecer sua família", requestIntro: "Comece pelo nosso formulário para famílias. Conte o que sua criança precisa e quando gostaria de iniciar o atendimento.", requestNext: "A Luciene vai analisar sua solicitação, responder às suas dúvidas e conversar com você sobre uma visita.", formLanguages: "Inglês e português estão disponíveis no menu de idiomas do formulário.", privacy: "Política de Privacidade",
-    cookieSettings: "Preferências de cookies", cookieLabel: "Preferências de cookies", cookieTitle: "Suas escolhas de privacidade", cookieText: "Com sua permissão, usamos cookies opcionais de análise e publicidade para entender as visitas e melhorar nossas campanhas. Você pode recusar e continuar solicitando uma visita.", allowCookies: "Permitir cookies opcionais", declineCookies: "Recusar cookies opcionais",
+    brandLabel: "Espaço dos Anjos Child Care — Início", checkAvailability: "Consultar disponibilidade", startRequest: "Enviar solicitação da família", openMenu: "Abrir menu", closeMenu: "Fechar menu", navLabel: "Menu principal", languageLabel: "Idioma", about: "Sobre", ourSpace: "Nosso espaço",
+    licensedLocation: "CUIDADO INFANTIL FAMILIAR LICENCIADO · CLINTON, MA", enrolling: "MATRÍCULAS ABERTAS", heroTitle: "Um lugar acolhedor para aprender, brincar e crescer.", heroDescription: "Conheça um cuidado infantil carinhoso e atencioso em um ambiente familiar acolhedor, onde os pequenos participam de atividades significativas, vivem rotinas familiares e têm espaço para crescer.", explore: "Conheça nosso espaço",
+    heroAlt: "Sala iluminada com alfabeto na parede, brinquedos e mesas infantis no Espaço dos Anjos", photoCaption: "Um olhar para nosso espaço em Clinton",
+    whyFamilies: "POR QUE AS FAMÍLIAS NOS ESCOLHEM", special: "Um lugar pequeno, com muito amor.", specialIntro: "Toda criança merece se sentir segura, apoiada e incentivada a descobrir algo novo.", careTitle: "Atenção em pequenos grupos", careText: "Atenção individual e rotinas familiares em um ambiente com jeito de casa.", playTitle: "Aprender brincando", playText: "Atividades criativas, histórias, exploração e aprendizado prático ao longo do dia.", welcomeTitle: "Um espaço carinhoso e acolhedor", welcomeText: "Um ambiente confortável, pensado para brincar, aprender e fazer descobertas todos os dias.",
+    ourDaycare: "NOSSO ESPAÇO", spaceTitle: "Veja onde os pequenos momentos acontecem.", spaceIntro: "Conheça os espaços onde as crianças aprendem, exploram, brincam e passam o dia.", classroomAlt: "Brinquedos e mesas infantis na sala de atividades", classroomCaption: "Sala de atividades", learningAlt: "Prateleiras baixas com brinquedos e tapete no cantinho de atividades", learningCaption: "Ambiente de aprendizagem", outdoorAlt: "Área externa com brinquedos de rodinhas e uma pequena mesa de piquenique", outdoorCaption: "Descobertas ao ar livre",
+    parentReviews: "AVALIAÇÕES DAS FAMÍLIAS", reviewsTitle: "Palavras de carinho das nossas famílias.", fiveStars: "5 de 5 estrelas", googleReview: "Avaliação no Google", originalExcerpt: "Trecho traduzido do inglês", geisaExcerpt: "Trecho original em português", joanitaQuote: "“Meu filho frequentou esta creche por um ano, e foi uma experiência maravilhosa.”", vanessaQuote: "“Selena adora ir para a Luciene! Sempre nos sentimos seguros sabendo que Selena está lá e felizes por tê-la encontrado!”", geisaQuote: "“A Luciene é uma educadora excepcional, muito carinhosa, atenciosa e dedicada às crianças.”", readReviews: "Leia as avaliações no Google", newTab: " (abre em uma nova aba)",
+    familiarFace: "UM ROSTO FAMILIAR, TODOS OS DIAS", providerTitle: "Conheça a Luciene, responsável pelo cuidado infantil.", providerText: "No Espaço dos Anjos Child Care, a Luciene cria um ambiente acolhedor onde as crianças recebem cuidado atencioso, participam de atividades significativas no dia a dia e têm a oportunidade de aprender e crescer no próprio ritmo.", lucieneAlt: "Luciene sentada na sala de atividades com fantoches", licensedCare: "Cuidado infantil familiar licenciado",
+    nextStep: "VAMOS COMEÇAR UMA CONVERSA", requestTitle: "Procurando cuidado infantil em Clinton?", requestIntro: "Conte um pouco sobre sua criança e as necessidades de cuidado da sua família. A Luciene vai analisar sua solicitação e entrar em contato para conversar sobre disponibilidade e os próximos passos.", stepOne: "Conte sobre sua família", stepTwo: "A Luciene analisa sua solicitação", stepThree: "Conversem sobre disponibilidade e próximos passos", textLuciene: "Mensagem para Luciene", requestNote: "O envio de uma solicitação não garante a matrícula.", privacy: "Política de Privacidade",
+    cookieSettings: "Preferências de cookies", cookieLabel: "Preferências de cookies", cookieTitle: "Suas escolhas de privacidade", cookieText: "Com sua permissão, usamos cookies opcionais de análise e publicidade para entender as visitas e melhorar nossas campanhas. Você pode recusar e continuar enviando uma solicitação da família.", allowCookies: "Permitir cookies opcionais", declineCookies: "Recusar cookies opcionais",
   };
   const english = { closeMenu: "Close menu" };
   const bindings = [["data-copy", "textContent"], ["data-alt", "alt"], ["data-label", "aria-label"], ["data-placeholder", "placeholder"]];
@@ -24,6 +25,11 @@
   const toggle = document.querySelector(".menu-toggle");
   const copy = key => (language === "pt" ? portuguese[key] : english[key]) || english[key] || "";
   function closeMenu(focus = false) { menu.hidden = true; toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", copy("openMenu")); if (focus) toggle.focus(); }
+  function availabilityText(count, lang) {
+    if (!Number.isInteger(count) || count < 1) return "";
+    if (lang === "pt") return count === 1 ? "1 vaga disponível no momento" : `${count} vagas disponíveis no momento`;
+    return count === 1 ? "1 Opening Currently Available" : `${count} Openings Currently Available`;
+  }
   function setLanguage(next) {
     language = next === "pt" ? "pt" : "en";
     document.documentElement.lang = language;
@@ -33,12 +39,15 @@
     }));
     document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === language)));
     document.title = language === "pt" ? "Matrículas abertas | Espaço dos Anjos Child Care | Clinton, MA" : "Now Enrolling | Espaço dos Anjos Child Care | Clinton, MA";
-    const description = language === "pt" ? "Conheça um ambiente acolhedor de cuidado infantil em Clinton, MA. Explore nosso espaço e solicite uma visita ao Espaço dos Anjos Child Care." : "Discover a welcoming child care environment in Clinton, MA. Explore our space and request a visit at Espaço dos Anjos Child Care.";
+    const description = language === "pt" ? "Conheça nosso cuidado infantil familiar licenciado em Clinton, MA. Veja o espaço, conheça a Luciene e consulte a disponibilidade no Espaço dos Anjos Child Care." : "Discover licensed family child care in Clinton, MA. Explore our space, meet Luciene, and ask about availability at Espaço dos Anjos Child Care.";
     document.querySelector('meta[name="description"]').content = description;
     document.querySelector('meta[property="og:description"]').content = description;
     document.querySelector('meta[property="og:title"]').content = document.title;
     document.querySelector('meta[property="og:locale"]').content = language === "pt" ? "pt_BR" : "en_US";
     document.querySelector('meta[property="og:image:alt"]').content = copy("heroAlt");
+    const availability = document.getElementById("availability-note");
+    availability.textContent = availabilityText(window.ENROLLMENT_CONFIG.OPENINGS_AVAILABLE, language);
+    availability.hidden = !availability.textContent;
     storage.set("eda:enrollment:language", language);
     closeMenu();
   }

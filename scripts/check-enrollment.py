@@ -38,8 +38,16 @@ links = [n for n in d.tags('a') if 'data-request-link' in n.attrs]
 if len(links) != 4 or any(n.attrs.get('href') != 'https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care' for n in links):
     issues.append('CTA does not point to this company in SmartMate')
 source = page.read_text()
-for banned in ['Only 2 Spots', '2 children', '2 spots', 'testimonial', 'fbq(', 'gtag(']:
+for banned in ['Only 2 Spots', '2 children', '2 spots', 'fbq(', 'gtag(']:
     if banned.lower() in source.lower(): issues.append('Unwanted claim or inline tracker: ' + banned)
+for banned in ['Schedule a Visit', 'Book a Tour', 'Schedule Now', 'tour_request_open']:
+    if banned.lower() in source.lower(): issues.append('Obsolete visit language: ' + banned)
+if len(d.tags('section')) != 6:
+    issues.append('Expected the six enrollment sections')
+if source.count('fetchpriority="high"') != 1:
+    issues.append('Only the hero should have high image priority')
+if 'sms:+17742328156' not in source:
+    issues.append('Incorrect SMS destination')
 if 'noindex' in source or 'Private preview' in source or 'integrationPending' in source:
     issues.append('Draft marker remains in public page')
 print(json.dumps({'status': 'fail' if issues else 'pass', 'scope': 'published landing candidate', 'integration': 'existing SmartMate form', 'issues': issues}, indent=2))

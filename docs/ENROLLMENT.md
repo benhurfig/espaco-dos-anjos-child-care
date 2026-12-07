@@ -4,11 +4,11 @@ Route: `/enrollment/`. English by default; Portuguese through `?lang=pt` or the 
 
 ## Family request integration
 
-All four visit CTAs open the **existing** `https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care` flow in the same tab. Five incoming UTM values are retained as a group. Unknown query fields, personal fields, company overrides, and arbitrary redirects are not forwarded.
+All four family request CTAs open the **existing** `https://www.smartimateapp.com/family-request/?company=espaco-dos-anjos-child-care` flow in the same tab. Five incoming UTM values are retained as a group. Unknown query fields, personal fields, company overrides, and arbitrary redirects are not forwarded.
 
-The landing does not duplicate SmartMate's form, collect family details, create appointments, or announce successful submissions. The initial five-field prototype was removed because the current SmartMate contract requires additional child/care information. A tour remains subject to direct confirmation from Luciene.
+The landing does not duplicate SmartMate's form, collect family details, create appointments, or announce successful submissions. The initial five-field prototype was removed because the current SmartMate contract requires additional child/care information. The request is the first contact; it does not guarantee enrollment or schedule a tour.
 
-The existing SmartMate form has its own English/Portuguese selector. It does not honor a `lang=pt` URL parameter in the inspected version; the landing explains that the form has a language menu. The landing itself preserves the chosen language.
+The existing SmartMate form has its own English/Portuguese selector. It does not honor a `lang=pt` URL parameter in the inspected version. The landing itself preserves the chosen language.
 
 ## Measurement
 
@@ -16,7 +16,7 @@ Public configuration is in `assets/js/enrollment-config.js`:
 
 - Existing GA4 stream: `G-LD62J5RD1Z`.
 - Meta: `META_PIXEL_ID: "XXX"`; no Meta library or Pixel initialization until a real numeric ID is configured and optional tracking consent is granted.
-- GA4 landing events: `page_view`, `landing_view`, `tour_request_open`.
+- GA4 landing events: `page_view`, `landing_view`, `family_request_click`.
 - Future valid Pixel: `PageView`, `ViewContent`, scoped with `trackSingle` and automatic Pixel configuration disabled.
 - Default tracking is off. Consent withdrawal and Global Privacy Control are respected. Local/preview hosts do not send measurement events.
 - Explicit pageview with `send_page_view: false`; duplicate consent or click callbacks are deduplicated within the document.
@@ -45,3 +45,7 @@ Browser checks cover both landing languages, menu/keyboard navigation, responsiv
 Put approved real replacement photos in `assets/images/enrollment-replacements/` and follow its README. Existing shared photos are reused unchanged.
 
 Deploy via the existing Cloudflare **Pages** project `espaco-dos-anjos-child-care`, GitHub repo `benhurfig/espaco-dos-anjos-child-care`, production branch `main`. Its build command is blank and output directory is `.`. There is also a separate legacy Worker with the same name and failed builds; it is not the custom-domain website and must not be used for this release.
+
+## December 7 update
+
+Six sections: hero, reasons to choose the daycare, real-photo gallery, three verified Google reviews, Luciene, and the final family-request CTA. Source notes are in `enrollment/REVIEWS.md`. Availability is maintained in `OPENINGS_AVAILABLE` in `assets/js/enrollment-config.js` (use `null` to hide). The SMS link is `sms:+17742328156`. No Home/shared-page files are changed by this update. The click event is informational, not a final conversion; no GA key-event setting is changed. Core Web Vitals field data are not inferred from local layout checks.

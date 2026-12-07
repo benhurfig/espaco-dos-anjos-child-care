@@ -43,7 +43,7 @@ test("XXX never initializes a pixel or loads Meta's library", () => {
 });
 test("page view, landing view, and request opening each fire once", () => {
   const s = setup(); s.tracker.consent(true); s.tracker.consent(true); s.tracker.openRequest(); s.tracker.openRequest();
-  assert.deepEqual(s.events().map(e => e[1]), ["page_view", "landing_view", "tour_request_open"]);
+  assert.deepEqual(s.events().map(e => e[1]), ["page_view", "landing_view", "family_request_click"]);
   const config = s.win.dataLayer.find(a => a[0] === "config"); assert.equal(config[2].send_page_view, false);
   assert.equal(s.scripts.filter(a => a.id === "enrollment-ga4").length, 1);
 });
