@@ -52,7 +52,7 @@ Six sections: hero, reasons to choose the daycare, real-photo gallery, three ver
 
 ## Final consent and measurement adjustments
 
-The optional cookie notice sits in normal document flow immediately after the hero. It never overlays photos, links or CTAs. Preferences can be reopened from the sticky header's menu or the footer; “Decline” also withdraws previous consent. GPC prevents optional tracking, disables the Allow control and explains the browser signal when preferences are opened. Consent remains session-scoped as before. No shared-site cookie controls are changed.
+The optional cookie panel is hidden on initial load and lives in the footer, leaving the hero and page flow clear. It opens only when requested from the sticky header's menu or the footer; “Decline” also withdraws previous consent. GPC prevents optional tracking, disables the Allow control and explains the browser signal when preferences are opened. Consent remains session-scoped as before. No shared-site cookie controls are changed.
 
 All five GA4 event types and the three prepared Meta event types are deduplicated per document. Refused clicks are not replayed after later consent. SMS clicks mean only intent to open a composer, so neither `Contact` nor `Lead` nor `Schedule` is emitted. The SMS and review listeners do not read phone numbers, names, email addresses, child information or link URLs into event payloads. The actual Pixel stays `XXX` and never loads Meta. A preexisting `fbq` is left untouched and receives no landing events.
 

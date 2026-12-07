@@ -73,14 +73,16 @@
   }
   document.getElementById("gpc-note").hidden = !gpc;
   cookiePanel.querySelector('[data-consent="granted"]').disabled = gpc;
-  showPreferences(!gpc && decision !== "granted" && decision !== "denied");
+  // Open the footer preferences only when requested; optional tracking stays off
+  // until consent is explicitly granted (or an existing grant is restored).
+  showPreferences(false);
   tracker.consent(!gpc && decision === "granted");
   document.querySelectorAll("[data-consent]").forEach(button => button.addEventListener("click", () => {
     const granted = button.dataset.consent === "granted" && !gpc;
     storage.set(consentKey, granted ? "granted" : "denied");
     tracker.consent(granted);
     showPreferences(false);
-    // Return to the opener without jumping to the footer after a first choice.
+    // Return keyboard focus to the control that opened the preferences.
     (returnFocus || document.querySelector(".hero [data-request-link]")).focus({ preventScroll: true });
     returnFocus = null;
   }));
